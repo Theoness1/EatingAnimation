@@ -1,0 +1,55 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "winterly:item/red_candy_cane"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:using_item",
+      "on_true": {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:use_duration",
+        "scale": 0.03333333333333333,
+        "entries": [
+          {
+            "threshold": 0.2,
+            "model": {
+              "type": "minecraft:model",
+              "model": "winterly:item/red_candy_cane_eating_0"
+            }
+          },
+          {
+            "threshold": 0.3,
+            "model": {
+              "type": "minecraft:model",
+              "model": "winterly:item/red_candy_cane_eating_1"
+            }
+          },
+          {
+            "threshold": 0.35,
+            "model": {
+              "type": "minecraft:model",
+              "model": "winterly:item/red_candy_cane_eating_2"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "winterly:item/red_candy_cane"
+        }
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "winterly:item/red_candy_cane"
+      }
+    }
+  }
+}

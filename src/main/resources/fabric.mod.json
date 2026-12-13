@@ -2,34 +2,30 @@
   "schemaVersion": 1,
   "id": "eatinganimationid",
   "version": "${version}",
-
   "name": "Eating Animation",
   "description": "This mod adds simple sprite animation when you eat or drink something.",
   "authors": [
-    "theone_ss", "spusik_", "PinkGoosik", "DoctorNight1"
+    "theone_ss",
+    "spusik_",
+    "PinkGoosik",
+    "DoctorNight1"
   ],
   "contact": {
     "homepage": "https://www.curseforge.com/members/theone_ss",
     "sources": "https://github.com/Theoness1/EatingAnimation"
   },
-
   "license": "MIT",
   "icon": "assets/eatinganimationid/eatinganimationicon.png",
-
   "environment": "client",
   "entrypoints": {
-
-    "client": ["ru.tpsd.eatinganimationmod.EatingAnimationClientMod", "ru.tpsd.eatinganimationmod.DrinkingAnimationClientMod"]
-
+    "client": [
+      "ru.tpsd.eatinganimationmod.EatingAnimationClientMod"
+    ]
   },
-  "mixins": [
-    "eatinganimation.mixins.json"
-  ],
-
   "depends": {
-    "fabricloader": "*",
+    "fabricloader": ">=0.20.1",
     "fabric-api": "*",
-    "minecraft": ">=1.21",
-    "java": ">=21"
+    "minecraft": "~26.4",
+    "java": ">=25"
   }
 }

@@ -1,0 +1,55 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "additionaladditions:item/fried_egg"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:using_item",
+      "on_true": {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:use_duration",
+        "scale": 0.03333333333333333,
+        "entries": [
+          {
+            "threshold": 0.35,
+            "model": {
+              "type": "minecraft:model",
+              "model": "additionaladditions:item/fried_egg_eating_0"
+            }
+          },
+          {
+            "threshold": 0.7,
+            "model": {
+              "type": "minecraft:model",
+              "model": "additionaladditions:item/fried_egg_eating_1"
+            }
+          },
+          {
+            "threshold": 0.9,
+            "model": {
+              "type": "minecraft:model",
+              "model": "additionaladditions:item/fried_egg_eating_2"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "additionaladditions:item/fried_egg"
+        }
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "additionaladditions:item/fried_egg"
+      }
+    }
+  }
+}
