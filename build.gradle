@@ -1,21 +1,18 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
-	id 'maven-publish'
+	id "net.fabricmc.fabric-loom" version "${loom_version}"
 }
 
+base {
+	archivesName = project.archives_base_name
+}
+version = project.minecraft_version + "+" + project.mod_version
+group = project.maven_group
+
 repositories {
-	// Modrinth maven: only used for test-time compatibility mods.
+	// Only used for the mods loaded in client gametests
 	maven {
 		url = "https://api.modrinth.com/maven"
 		content { includeGroup "maven.modrinth" }
-	}
-}
-
-loom {
-	mods {
-		"eatinganimationid" {
-			sourceSet sourceSets.main
-		}
 	}
 }
 
@@ -30,14 +27,11 @@ fabricApi {
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc:fabric-loader:${project.fabric_loader}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api}"
 
-	// Fabric API. This is technically optional, but you probably want it anyway.
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-
-	// Farmer's Delight Refabricated is loaded in client gametests to check the bundled compat pack.
+	// Farmer's Delight Refabricated is loaded in client gametests to check the bundled compat pack
 	gametestRuntimeOnly "maven.modrinth:farmers-delight-refabricated:${project.farmers_delight_version}"
 }
 
@@ -51,6 +45,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
+	// Minecraft 26.1 upwards uses Java 25.
 	it.options.release = 25
 }
 
@@ -65,28 +60,8 @@ java {
 }
 
 jar {
-	def projectName = project.name
-	inputs.property "projectName", projectName
-
+	def archivesName = base.archivesName.get()
 	from("LICENSE") {
-		rename { "${it}_$projectName"}
+		rename { "${it}_${archivesName}"}
 	}
 }
-
-// configure the maven publication
-publishing {
-	publications {
-		create("mavenJava", MavenPublication) {
-			from components.java
-		}
-	}
-
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
-	}
-}
-
